@@ -3,6 +3,8 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Spline from '@splinetool/react-spline/next';
 import Ai from "../../components/ai";
+import HeroSection from "../../components/hero";
+import FloatingLines from '../../components/FloatingLines';
 
 
 export default function Home() {
@@ -34,54 +36,10 @@ export default function Home() {
   }, []); // Dependency array kosong memastikan ini hanya berjalan sekali saat mount dan unmount
 
   return (
-    <div className="px-5%">
-      {/* Hero Section */}
-      <section 
-        ref={sectionRef} 
-        className="w-full min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900 p-2 sm:p-4 font-sans transition-colors duration-500"
-      >
-        {/* Kontainer untuk gambar dan teks. 
-          'group' digunakan untuk mengaktifkan efek hover pada elemen anak.
-          Efek transisi dan bayangan ditambahkan untuk interaktivitas.
-        */}
-        <div className="relative w-full aspect-video sm:aspect-[2/1] group overflow-hidden rounded-2xl shadow-2xl transform transition-all duration-500 hover:scale-105 hover:shadow-cyan-500/30">
-          
-          {/* Elemen untuk gambar latar belakang */}
-          <div
-            className="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 ease-in-out group-hover:scale-110"
-            style={{ backgroundImage: "url('https://images.unsplash.com/photo-1511920183353-30b5037c27e3?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')" }}
-            aria-hidden="true"
-          />
-
-          {/* Overlay gelap untuk membuat teks lebih mudah dibaca */}
-          <div className="absolute inset-0 w-full h-full bg-black bg-opacity-50 transition-opacity duration-500 group-hover:bg-opacity-40"></div>
-
-          {/* Kontainer untuk konten teks */}
-          <div className="relative w-full h-full flex flex-col items-center justify-center text-white p-6 sm:p-12 text-center select-none">
-            
-            {/* Judul dengan animasi */}
-            <h1
-              className={`text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 drop-shadow-lg transition-all duration-700 ease-out ${
-                isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-              }`}
-              style={{ transitionDelay: '200ms' }}
-            >
-              Temukan Ketenangan Anda
-            </h1>
-            
-            {/* Paragraf dengan animasi */}
-            <p
-              className={`max-w-xl text-lg sm:text-xl text-gray-200 transition-all duration-700 ease-out ${
-                isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-              }`}
-              style={{ transitionDelay: '400ms' }}
-            >
-              Di setiap cangkir kopi, ada sebuah cerita. Di setiap sudut kafe kami, ada inspirasi yang menanti. Nikmati momen Anda, teguk demi teguk.
-            </p>
-          </div>
-        </div>
-      </section>
-      
+    <div className="px-7%">
+      < HeroSection />
+ 
+    
       {/* Backstory */}
       <section 
       ref={sectionRef}

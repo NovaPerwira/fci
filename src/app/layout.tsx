@@ -286,7 +286,7 @@ export default function RootLayout({
 
           
             {/* Merender konten halaman di dalam tag <main> */}
-            <main className="px-4 sm:px-6 lg:px-8 transition-all duration-300">
+            <main className="transition-all duration-300">
               {children}
             </main>
           <Footer />
